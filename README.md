@@ -68,3 +68,9 @@ browser. The wallpaper lives in the same `/data` folder as saved clips.
 
 Trimmed clips are stored by Lookout, not Frigate, so they survive Frigate's retention. In Unraid, map a host
 folder (for example `/mnt/user/appdata/lookout`) to the container path `/data`. The image includes ffmpeg.
+
+## Android TV app (Blocks style)
+
+- The TV screens live at `/tv` (served by Lookout itself): Cameras (one big live camera + three small), Live, Playback (day timeline), Events and Saved. D-pad friendly; BACK goes home, then exits.
+- Playback uses two extra endpoints: `/api/cameras/:name/timeline?from=&to=` (recorded stretches + events) and `/api/cameras/:name/vod.mp4?start=&end=` (video for a time range, max 15 min).
+- `android/` is a small WebView app that opens `<your Lookout address>/tv`. It never holds camera passwords. GitHub Actions (`android.yml`) builds it and publishes `lookout-tv.apk` on the `tv-latest` release; `install-tv.bat` downloads that and installs it on both Shields over adb.

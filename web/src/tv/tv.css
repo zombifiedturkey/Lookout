@@ -1,0 +1,43 @@
+@font-face{font-family:"Big Shoulders";font-weight:500;src:url(/fonts/BigShoulders-500.ttf)}
+@font-face{font-family:"Big Shoulders";font-weight:700;src:url(/fonts/BigShoulders-700.ttf)}
+@font-face{font-family:"Big Shoulders";font-weight:800;src:url(/fonts/BigShoulders-800.ttf)}
+html.tv,html.tv body{background:#0d0c0b!important;background-image:none!important;overflow:hidden;height:100%}
+.tv-stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#0d0c0b;color:#fff3e6;font-family:"Big Shoulders",sans-serif;text-transform:uppercase;box-sizing:border-box;padding:8px;display:flex;flex-direction:column;gap:8px}
+.tv-stage *{box-sizing:border-box}
+.tv-stage button{font:inherit;color:inherit;text-transform:inherit;border:0;margin:0;padding:0;cursor:pointer;background:#2b2a27}
+.tv-stage [data-f]{outline:0}
+.tv-stage [data-f]:focus,.tv-stage [data-f].f-on{outline:5px solid #fff3e6;outline-offset:-5px;z-index:2}
+.tv-sel{background:#fff3e6!important;color:#1b0d08!important}
+.tv-row{display:flex;gap:8px;min-height:0}
+.tv-col{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.tv-pic{position:relative;background:#1d1b19;overflow:hidden;min-height:0}
+.tv-pic img,.tv-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tv-chip{position:absolute;left:0;bottom:0;padding:6px 14px;font-weight:700;font-size:24px;color:#e6fbfb;background:#23586e}
+.tv-chip.t{background:#1f7f86}
+.tv-head{background:#d9512c;display:flex;align-items:center;padding:0 28px;font-weight:800;font-size:36px;flex:none}
+.tv-label{height:60px;display:flex;gap:8px;flex:none}
+.tv-label>div:first-child{flex:1;background:#2b2a27;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.tv-label b{font-weight:700;font-size:36px}
+.tv-label span{font-weight:500;font-size:24px;color:#bdb6a6}
+.tv-live{width:120px;background:#d9512c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px}
+.tv-msg{display:flex;align-items:center;justify-content:center;flex:1;font-weight:800;font-size:64px;background:#2b2a27}
+.tv-top{height:88px;display:flex;gap:8px;flex:none}
+.tv-top .logo{width:340px;background:#d9512c;display:flex;align-items:center;padding:0 32px;font-weight:800;font-size:64px;line-height:1;letter-spacing:.02em}
+.tv-top button{flex:1;font-weight:700;font-size:36px}
+.tv-top .date{width:300px;background:#e8dcc3;color:#1b1a16;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:36px}
+.tv-top .clock{width:220px;background:#d9512c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:64px}
+.tv-stage button.tv-btn{font-weight:700;font-size:34px;flex:1}
+.tv-evrow{flex:1;display:flex;gap:8px;min-height:0}
+.tv-evrow .th{width:200px;position:relative;background:#1d1b19;flex:none}
+.tv-evrow .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tv-evrow .tx{flex:1;padding:0 20px;display:flex;flex-direction:column;justify-content:center;background:#23586e;text-align:left;min-width:0}
+.tv-evrow .tx b{font-weight:800;font-size:48px;line-height:1}
+.tv-evrow .tx span{font-weight:500;font-size:24px;color:#e6fbfb}
+.tv-evrow.alt .tx{background:#1f7f86}
+.tv-evrow .tx.tv-sel span{color:#1b0d08}
+.tv-scroll{overflow:hidden}
+.tv-modal{position:fixed;inset:0;background:#0d0c0b;z-index:50;padding:8px;display:flex;flex-direction:column;gap:8px}
+.tv-login{display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;align-items:center}
+.tv-login input{width:900px;height:120px;font:800 64px "Big Shoulders",sans-serif;padding:0 32px;background:#2b2a27;color:#fff3e6;border:0;text-transform:none;letter-spacing:.2em}
+.tv-login input:focus{outline:5px solid #fff3e6;outline-offset:-5px}
+.tv-stage button:disabled{color:#8d877a;cursor:default}

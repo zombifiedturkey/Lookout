@@ -221,3 +221,10 @@ export async function removeWallpaper(): Promise<WallpaperInfo> {
 
 // The version changes with every upload, so the browser re-downloads only when the wallpaper really changed.
 export const wallpaperUrl = (version: number) => withToken(`/api/wallpaper?v=${version}`);
+
+// Authorised GET returning JSON (used by the TV screens).
+export async function authFetchJson<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const res = await fetch(path, { headers: authHeaders(), signal });
+  if (!res.ok) throw new Error(await errorText(res));
+  return (await res.json()) as T;
+}

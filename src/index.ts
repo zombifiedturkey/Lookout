@@ -1,3 +1,4 @@
+import { getTimeline, parseTimes, vodPath } from "./timeline.js";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -154,7 +155,7 @@ async function sendFrigateImage(res: http.ServerResponse, path: string, cacheSec
 const PUBLIC_DIR = path.resolve(process.env.PUBLIC_DIR ?? "public");
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-  ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".json": "application/json", ".webmanifest": "application/manifest+json",
+  ".svg": "image/svg+xml", ".ttf": "font/ttf", ".png": "image/png", ".ico": "image/x-icon", ".json": "application/json", ".webmanifest": "application/manifest+json",
 };
 
 function serveStatic(req: http.IncomingMessage, res: http.ServerResponse, pathname: string): boolean {
@@ -216,6 +217,15 @@ const server = http.createServer(async (req, res) => {
           "X-Snapshot-Age-Ms": String(Date.now() - s.at),
         });
         return res.end(s.body);
+      }
+
+      const tl = url.pathname.match(/^\/api\/cameras\/([A-Za-z0-9_-]+)\/(timeline|vod\.mp4)$/);
+      if (tl) {
+        if (tl[2] === "timeline") {
+          const { from, to } = parseTimes(url.searchParams.get("from"), url.searchParams.get("to"));
+          return send(res, 200, await getTimeline(tl[1], from, to));
+        }
+        return await serveClip(vodPath(tl[1], url.searchParams.get("start"), url.searchParams.get("end")), req.headers.range, res);
       }
 
       if (url.pathname === "/api/events") {
